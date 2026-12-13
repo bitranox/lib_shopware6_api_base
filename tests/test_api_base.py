@@ -496,7 +496,7 @@ class TestStorefrontEmptyBody:
     @pytest.mark.os_agnostic
     @pytest.mark.parametrize("blob", [b"\x00bin", bytearray(b"\x00bin"), memoryview(b"\x00bin")])
     def test_binary_payload_rejected_cleanly(self, full_config: ConfShopware6ApiBase, blob: object) -> None:
-        """The Store API has no binary upload; bytes/bytearray/memoryview raise ShopwareAPIError, not a raw orjson error."""
+        """The Store API has no binary upload; bytes/bytearray/memoryview raise ShopwareAPIError, not a raw encoder error."""
         from lib_shopware6_api_base.conf_shopware6_api_base_classes import ShopwareAPIError
 
         client = Shopware6StoreFrontClientBase(config=full_config)

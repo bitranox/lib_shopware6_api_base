@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.1.3] - 2026-12-13
+
+### Changed
+
+- Request bodies are written with pydantic-core (`pydantic_core.to_json`, through the existing
+  `pydantic` dependency) on every interpreter, free-threaded 3.14t and 3.15t included. orjson is no
+  longer a dependency: it ships no free-threaded build and carries four unpatched advisories
+  (PYSEC-2026-4403 to 4406). The bodies are the same JSON, NaN and infinity still written as
+  `null`, except that a UTC datetime in a payload is written with `Z` rather than `+00:00`.
+
 ### Fixed
 
 - The test suite no longer reads the app and host configuration layers of the machine it runs on. An

@@ -37,7 +37,7 @@ What it does:
 - **Configuration through lib_layered_config** (defaults -> app -> host -> user -> .env -> env).
 - **Structured logging through lib_log_rich** (wired up by the CLI).
 - **Exit codes** handled by lib_cli_exit_tools.
-- HTTP/2 over httpx2, JSON over orjson, and a rich-click CLI.
+- HTTP/2 over httpx2, JSON over pydantic-core, and a rich-click CLI.
 - Runs on Linux, macOS, and Windows; needs **Python 3.10+**.
 
 ---

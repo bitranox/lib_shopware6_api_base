@@ -1,6 +1,6 @@
 [project]
 name = "lib_shopware6_api_base"
-version = "6.1.2"
+version = "6.1.3"
 description = "python3 base API client for shopware6"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -10,7 +10,9 @@ dependencies = [
     "lib_log_rich>=8.1.2",
     "lib_cli_exit_tools>=2.4.1",
     "rich-click",
-    "orjson",
+    # Writes request bodies (_http_common.json_body), imported directly. No version here: pydantic
+    # pins its pydantic-core exactly, and a raised floor could outrun that pin.
+    "pydantic-core",
     "httpx2>=2.14.0",
 ]
 license = {text = "MIT"}

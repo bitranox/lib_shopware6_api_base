@@ -7,6 +7,7 @@ from urllib.parse import urljoin
 
 # EXT
 import httpx2
+import pydantic_core
 
 from .conf_shopware6_api_base_classes import ShopwareAPIError
 from .lib_shopware6_api_base_criteria import Criteria
@@ -40,6 +41,7 @@ __all__ = [
     # Utilities
     "is_type_bytes",
     "is_type_criteria",
+    "json_body",
     "log_request",
     "log_response",
     "validate_endpoint",
@@ -83,6 +85,19 @@ def is_type_bytes(payload: Any) -> TypeGuard[bytes]:
 def is_type_criteria(payload: Any) -> TypeGuard[Criteria]:
     """True if the passed type is Criteria"""
     return isinstance(payload, Criteria)
+
+
+def json_body(payload: dict[str, Any]) -> str:
+    """Return *payload* as the JSON text of a request body.
+
+    pydantic-core writes it (Rust, with free-threaded wheels). NaN and infinity become ``null``:
+    pydantic-core's default would write the bare ``NaN`` literal, which is not JSON.
+
+    Example:
+        >>> json_body({"limit": 1, "ratio": float("nan")})
+        '{"limit":1,"ratio":null}'
+    """
+    return pydantic_core.to_json(payload, inf_nan_mode="null").decode()
 
 
 def get_payload_dict(payload: PayLoad) -> dict[str, Any]:

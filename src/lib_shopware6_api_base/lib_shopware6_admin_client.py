@@ -6,7 +6,6 @@ from typing import Any
 
 # EXT
 import httpx2
-import orjson
 
 from ._compat import Self
 from ._http_common import (
@@ -18,6 +17,7 @@ from ._http_common import (
     get_payload_dict,
     is_type_bytes,
     is_type_criteria,
+    json_body,
     log_request,
     log_response,
 )
@@ -652,7 +652,7 @@ class Shopware6AdminAPIClientBase:
                 raise ShopwareAPIError('Content type "json" does not match the payload data type "bytes"')
             return payload, {}  # raw bytes, sent unchanged (e.g. octet-stream / file uploads)
         payload_dict = get_payload_dict(payload)
-        return orjson.dumps(payload_dict).decode(), payload_dict
+        return json_body(payload_dict), payload_dict
 
     def _log_and_check_response(self, response: httpx2.Response) -> None:
         """

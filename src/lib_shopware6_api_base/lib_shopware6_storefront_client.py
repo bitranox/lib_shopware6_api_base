@@ -4,13 +4,13 @@ from typing import Any
 
 # EXT
 import httpx2
-import orjson
 
 from ._http_common import (
     DEFAULT_REQUEST_TIMEOUT,
     HEADER_SW_ACCESS_KEY,
     PayLoad,
     build_api_url,
+    json_body,
     log_request,
     log_response,
 )
@@ -321,7 +321,7 @@ class Shopware6StoreFrontClientBase:
         """
         if isinstance(payload, (bytes, bytearray, memoryview)):
             # Binary/octet-stream uploads are an Admin API feature (media upload); the Store API
-            # has no binary-body endpoints, so reject raw bytes here instead of crashing in orjson.
+            # has no binary-body endpoints, so reject raw bytes here instead of failing in the encoder.
             raise ShopwareAPIError("the Store API client does not accept a bytes payload")
         if isinstance(payload, Criteria):
             payload = payload.get_dict()
@@ -342,7 +342,7 @@ class Shopware6StoreFrontClientBase:
             response = httpx2.request(
                 "PATCH",
                 storefront_api_url,
-                content=orjson.dumps(payload).decode(),
+                content=json_body(payload),
                 headers=headers,
                 timeout=DEFAULT_REQUEST_TIMEOUT,
                 follow_redirects=self.config.follow_redirects,
@@ -351,7 +351,7 @@ class Shopware6StoreFrontClientBase:
             response = httpx2.request(
                 "POST",
                 storefront_api_url,
-                content=orjson.dumps(payload).decode(),
+                content=json_body(payload),
                 headers=headers,
                 timeout=DEFAULT_REQUEST_TIMEOUT,
                 follow_redirects=self.config.follow_redirects,
@@ -360,7 +360,7 @@ class Shopware6StoreFrontClientBase:
             response = httpx2.request(
                 "PUT",
                 storefront_api_url,
-                content=orjson.dumps(payload).decode(),
+                content=json_body(payload),
                 headers=headers,
                 timeout=DEFAULT_REQUEST_TIMEOUT,
                 follow_redirects=self.config.follow_redirects,
