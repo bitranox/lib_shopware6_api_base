@@ -87,15 +87,18 @@ def is_type_criteria(payload: Any) -> TypeGuard[Criteria]:
     return isinstance(payload, Criteria)
 
 
-def json_body(payload: dict[str, Any]) -> str:
+def json_body(payload: dict[str, Any] | None) -> str:
     """Return *payload* as the JSON text of a request body.
 
     pydantic-core writes it (Rust, with free-threaded wheels). NaN and infinity become ``null``:
-    pydantic-core's default would write the bare ``NaN`` literal, which is not JSON.
+    pydantic-core's default would write the bare ``NaN`` literal, which is not JSON. A request
+    without a payload sends the body ``null``.
 
     Example:
         >>> json_body({"limit": 1, "ratio": float("nan")})
         '{"limit":1,"ratio":null}'
+        >>> json_body(None)
+        'null'
     """
     return pydantic_core.to_json(payload, inf_nan_mode="null").decode()
 

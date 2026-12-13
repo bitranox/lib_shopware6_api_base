@@ -5,10 +5,10 @@ description = "python3 base API client for shopware6"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "pydantic>=2.14.1",
-    "lib_layered_config>=7.7.0",
-    "lib_log_rich>=8.1.2",
-    "lib_cli_exit_tools>=2.4.1",
+    "pydantic>=2.14.4",
+    "lib_layered_config>=9.1.0",
+    "lib_log_rich>=8.3.1",
+    "lib_cli_exit_tools>=2.5.0",
     "rich-click",
     # Writes request bodies (_http_common.json_body), imported directly. No version here: pydantic
     # pins its pydantic-core exactly, and a raised floor could outrun that pin.
@@ -44,7 +44,7 @@ dev = [
   "pytest-cov>=7.1.0",
   "pytest-xdist>=3.8.0",
   "hypothesis>=6.168.5",
-  "ruff>=0.17.3",
+  "ruff>=0.17.6",
   "pyright[nodejs]>=1.1.414",
   "bandit>=1.9.4",
   "build>=1.6.1",
@@ -63,14 +63,14 @@ dev = [
   "rtoml>=0.14.0",
   "httpx2>=2.14.0",
   # Transitive CVE pins
-  "click>=8.5.0",                # CVE-2026-7246
+  "click>=8.5.1",                # CVE-2026-7246
   "jaraco-context>=6.1.2",       # CVE-2025-23949
   "python-multipart>=0.0.32",    # CVE-2025-24486, CVE-2026-40347, CVE-2026-42561
   "wheel>=0.48.0",               # CVE-2025-24049
   "pynacl>=1.6.2",               # CVE-2025-69277
   "urllib3>=2.8.0",              # CVE-2025-66471, CVE-2025-66418
-  "virtualenv>=21.15.1",         # CVE-2025-22702, CVE-2026-113722
-  "certifi>=2026.10.23",         # PYSEC-2026-4320
+  "virtualenv>=21.16.0",         # CVE-2025-22702, CVE-2026-113722
+  "certifi>=2026.11.20",         # PYSEC-2026-4320
 ]
 
 [project.scripts]
@@ -325,4 +325,4 @@ ignore-vulns = [
 
 [tool.uv]
 exclude-newer = "7 days"
-exclude-newer-package = {lib-cli-exit-tools = false, lib-layered-config = false, lib-log-rich = false, hatchling = "2026-10-28T02:27:31Z", pytest = "2026-10-27T21:30:21Z", ruff = "2026-10-27T00:34:06Z", virtualenv = "2026-10-28T01:12:51Z"}
+exclude-newer-package = {lib-cli-exit-tools = false, lib-layered-config = false, lib-log-rich = false, lib-shopware6-api-base = false}

@@ -15,7 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pydantic` dependency) on every interpreter, free-threaded 3.14t and 3.15t included. orjson is no
   longer a dependency: it ships no free-threaded build and carries four unpatched advisories
   (PYSEC-2026-4403 to 4406). The bodies are the same JSON, NaN and infinity still written as
-  `null`, except that a UTC datetime in a payload is written with `Z` rather than `+00:00`.
+  `null`, and a request without a payload still sends `null`; a UTC datetime in a payload is
+  written with `Z` rather than `+00:00`.
+- Runtime floors raised: `lib_layered_config>=9.1.0` and `lib_log_rich>=8.3.1` (the releases
+  that dropped orjson too), `pydantic>=2.14.4`, `lib_cli_exit_tools>=2.5.0`.
 
 ### Fixed
 
